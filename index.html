@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Setter Discovery Call Script</title><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("setter-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><title>Setter Discovery Call Script</title><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: fixed stage rail on the left, one stage at a time in a reading column; the rail collapses to a scrolling pill bar on phones. */
@@ -8,6 +8,7 @@
   --amber:#c27400; --amber-soft:#fff4dc;
   --stop:#b42318; --stop-soft:#fdeceb;
   --ok:#1f7a4d; --ok-soft:#e4f3ea;
+  --on-ink:#fff; --on-ink-num:#ffd27a; --on-ink-ok:#8ff0bb;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
   --rail:270px;
@@ -17,13 +18,15 @@
   --ink:#c9d6ee; --ink-soft:#222b3a;
   --amber:#f0a63a; --amber-soft:#30271a;
   --stop:#ff7a6e; --stop-soft:#3a1f1c;
-  --ok:#5fcf93; --ok-soft:#183126; color-scheme:dark}}
+  --ok:#5fcf93; --ok-soft:#183126;
+  --on-ink:#12161d; --on-ink-num:#7a4a00; --on-ink-ok:#17603c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12161d; --surface:#1a2028; --fg:#e8ebf0; --muted:#9aa4b3; --line:#2b3340;
   --ink:#c9d6ee; --ink-soft:#222b3a;
   --amber:#f0a63a; --amber-soft:#30271a;
   --stop:#ff7a6e; --stop-soft:#3a1f1c;
-  --ok:#5fcf93; --ok-soft:#183126; color-scheme:dark}
+  --ok:#5fcf93; --ok-soft:#183126;
+  --on-ink:#12161d; --on-ink-num:#7a4a00; --on-ink-ok:#17603c; color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -36,6 +39,9 @@ a{color:inherit}
 .top .brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
 .top .brand small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-top:-2px}
 .top .spacer{flex:1}
+.themebtn{margin-left:auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.themebtn:hover{color:var(--fg)}
+.themebtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .modes{display:flex;gap:4px;background:var(--ink-soft);padding:3px;border-radius:999px}
 .modes button{padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:var(--muted)}
 .modes button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -49,10 +55,10 @@ a{color:inherit}
 .rail a .n{font-family:var(--display);font-weight:700;font-size:18px;color:var(--amber);min-width:18px}
 .rail a.sub{padding-left:40px;font-size:13.5px;color:var(--muted)}
 .rail a:hover{background:var(--ink-soft)}
-.rail a.active{background:var(--ink);color:#fff}
-.rail a.active .n{color:#ffd27a}
+.rail a.active{background:var(--ink);color:var(--on-ink)}
+.rail a.active .n{color:var(--on-ink-num)}
 .rail a.done .n::after{content:"✓";font-size:11px;margin-left:4px;color:var(--ok)}
-.rail a.active.done .n::after{color:#8ff0bb}
+.rail a.active.done .n::after{color:var(--on-ink-ok)}
 .rail .legend{margin:22px 10px 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:grid;gap:8px}
 .rail .legend span{display:flex;gap:8px;align-items:center}
 .sw{width:14px;height:14px;border-radius:3px;flex:none}
@@ -120,7 +126,7 @@ td p{margin:0 0 8px}td p:last-child{margin:0}
 /* nav footer */
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .btn.ok{border-color:var(--ok);color:var(--ok)}
 .btn.ok[aria-pressed="true"]{background:var(--ok-soft)}
 
@@ -359,6 +365,7 @@ body.tzmode .tzwrap{display:block}
 <header class="top">
   <div class="brand">Discovery Call<small>Clutch Clicks · Setter Training</small></div>
   <div class="spacer"></div>
+  <button class="themebtn" id="theme-btn" type="button"></button>
   <div class="modes" role="group" aria-label="Mode">
     <button id="m-read" aria-pressed="true">Read</button>
     <button id="m-practice" aria-pressed="false">Practice</button>
@@ -1076,4 +1083,12 @@ if(location.hash==='#card')savedMode='cardfill';
 setMode(savedMode);
 </script>
 
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme-btn');
+  function paint(){var dark=root.getAttribute('data-theme')!=='light';btn.textContent=dark?'Light mode':'Dark mode';btn.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode')}
+  btn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',next);try{localStorage.setItem('setter-theme',next)}catch(e){}paint()});
+  paint();
+})();
+</script>
 </body></html>
